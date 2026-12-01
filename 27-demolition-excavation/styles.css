@@ -59,7 +59,27 @@ p{margin:0 0 1em}
 .btn-oxblood:hover{background:var(--ox-3)}
 .cta-row{display:flex;flex-direction:column;gap:10px;margin-top:20px}
 .btn span{overflow-wrap:anywhere}
-.btn.btn-header{display:none}
+.btn.btn-header{display:none;white-space:nowrap}
+.btn-header span{overflow-wrap:normal}
+.brand-name{white-space:nowrap}
+.header-cta{display:none}
+
+/* three-way contact row */
+@media (max-width:639px){.cta-3{display:grid;grid-template-columns:1fr 1fr}.cta-3 .btn:first-child{grid-column:1/-1}}
+
+/* trust strip */
+.trust{background:var(--paper);border-bottom:1px solid var(--line)}
+.trust-grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.trust-item{padding:14px 0;border-bottom:1px solid var(--line)}
+.trust-item:nth-child(3){padding-left:16px;border-left:1px solid var(--line)}
+.trust-item:nth-child(2),.trust-item:nth-child(3){border-bottom:1px solid var(--line)}
+.trust-item:nth-child(1),.trust-item:nth-child(4){grid-column:1/-1}
+.trust-item:last-child{border-bottom:0}
+.trust-item .mono{color:var(--clay-text);margin:0 0 4px;font-size:.72rem}
+.trust-v{font-family:var(--display);font-weight:600;font-size:1.25rem;line-height:1.1;text-transform:uppercase;margin:0}
+.lic{color:var(--clay-text);margin:0}
+.foot-lic{margin-top:6px!important}
+.hours-src{color:var(--muted);margin:0 0 6px!important}
 
 /* eyebrow */
 .eyebrow{font-family:var(--mono);font-size:.8rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--clay-text);display:flex;align-items:center;gap:12px;margin:0 0 14px}
@@ -168,6 +188,7 @@ p{margin:0 0 1em}
 .contact-grid{display:grid;gap:16px}
 .big-contact{display:flex;flex-direction:column;gap:6px;padding:26px 22px;text-decoration:none;color:#fff;border-top:8px solid var(--clay-light)}
 .big-call{background:var(--clay-dark)}
+.big-sms{background:var(--ox-3)}
 .big-mail{background:var(--ox)}
 .big-contact:hover{filter:brightness(1.1)}
 .bc-label{color:#ffe0d2}
@@ -196,9 +217,10 @@ p{margin:0 0 1em}
 .site-footer p{margin-bottom:0}
 
 /* mobile bar */
-.mobile-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:1.5fr 1fr;gap:0;background:var(--ox);border-top:3px solid var(--clay-light);padding-bottom:env(safe-area-inset-bottom)}
+.mobile-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:0;background:var(--ox);border-top:3px solid var(--clay-light);padding-bottom:env(safe-area-inset-bottom)}
 .mobile-bar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:8px 10px;text-decoration:none;font-family:var(--display);font-weight:700;font-size:1.3rem;text-transform:uppercase;letter-spacing:.04em;color:#fff}
 .mb-call{background:var(--clay)}
+.mb-sms{background:var(--ox-3);color:#fff}
 .mb-mail{background:var(--ox);color:var(--on-dark)}
 @media (max-width:360px){.mobile-bar a{font-size:1.1rem}}
 
@@ -219,10 +241,13 @@ p{margin:0 0 1em}
   .mobile-bar{display:none}
   .wrap{padding:0 40px}
   .header-inner{grid-template-columns:auto 1fr auto;align-items:center;gap:30px}
+  .brand-name{font-size:1.35rem}
   .brand{padding:16px 0}
   .nav ul{display:flex;justify-content:center;border-top:0;gap:4px}
   .nav li+li a{border-left:0}
-  .nav a{padding:0 18px;min-height:76px;font-size:1.2rem}
+  .nav a{padding:0 14px;min-height:76px;font-size:1.15rem}
+  .header-inner{gap:18px}
+  .header-cta{display:flex;gap:10px}
   .btn.btn-header{display:inline-flex;min-height:48px;font-size:1.15rem}
   .hero{padding:0}
   .hero-grid{grid-template-columns:1.05fr 1fr;gap:0;align-items:stretch;min-height:640px}
@@ -248,7 +273,13 @@ p{margin:0 0 1em}
   .svc-grid{grid-template-columns:1fr 1.25fr;gap:70px;align-items:start}
   .svc-head{position:sticky;top:24px}
   .hours-grid{grid-template-columns:1.3fr 1fr;gap:70px;align-items:center}
-  .contact-grid{gap:22px}
+  .contact-grid{gap:22px;grid-template-columns:repeat(3,1fr)}
+  .bc-value{font-size:clamp(2rem,3.5vw,3.1rem);white-space:nowrap}
+  .bc-small{font-size:clamp(1.4rem,2.1vw,2rem)}
+  .trust-grid{grid-template-columns:1.5fr 1fr 1fr 1fr}
+  .trust-item,.trust-item:nth-child(n){grid-column:auto;border-bottom:0;padding:22px 20px;border-left:1px solid var(--line)}
+  .trust-item:first-child{border-left:0;padding-left:0}
+  .trust-v{font-size:1.35rem}
   .facts{grid-template-columns:repeat(3,1fr)}
   .foot-grid{grid-template-columns:1.3fr 1fr 1fr;gap:50px}
 }
